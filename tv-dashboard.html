@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الشرف — برنامج التحفيز</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/tv.css">
+</head>
+<body class="tv-body">
+  <div class="tv-wrap">
+    <!-- الترويسة: الساعة والتاريخ والعنوان -->
+    <header class="tv-header">
+      <div>
+        <div class="tv-clock mono" id="tvClock">--:--:--</div>
+        <div class="tv-date" id="tvHijri">—</div>
+        <div class="tv-date text-muted" id="tvGreg">—</div>
+      </div>
+      <div class="text-center">
+        <div class="tv-title" id="tvCenter">برنامج التحفيز</div>
+        <div class="tv-circle-tag" id="tvCircleTag">كل الحلقات</div>
+      </div>
+      <div class="brand"><span class="logo">ت</span></div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="tv-main">
+      <section class="glass tv-leaderboard">
+        <h2 id="tvTitle">🏆 لوحة المتصدرين</h2>
+        <div id="tvLeaders"></div>
+      </section>
+
+      <aside class="tv-side">
+        <section class="glass tv-prayer">
+          <h3>🕌 مواقيت الصلاة</h3>
+          <div id="tvPrayer"></div>
+        </section>
+        <section class="glass tv-ranks-chart">
+          <h3>🎖️ توزيع الرتب</h3>
+          <div id="tvRanks"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="tv-footer">
+      برنامج التحفيز — لوحة الشرف التفاعلية • تتحدّث تلقائياً
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامج التحفيز — البوابة الرئيسية</title>
+  <meta name="description" content="نظام تلعيب تعليمي لإدارة حلقات تحفيظ القرآن الكريم">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="logo">ت</span> برنامج التحفيز</div>
+      <div class="row">
+        <div id="dateHeader" class="row"></div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="text-center anim-up" style="margin-bottom:var(--space-7)">
+      <h1 style="font-size:var(--fs-3xl)">حلقات التحفيظ… بأسلوب يُحفّز</h1>
+      <p class="text-muted" style="max-width:640px;margin:var(--space-3) auto 0">
+        نقاط ورتب وشارات ومتجر داخلي ولوحة شرف على شاشات المسجد. اختر بوابتك للبدء.
+      </p>
+    </section>
+
+    <div id="sessionBanner" class="glass card hidden anim-in" style="margin-bottom:var(--space-6);text-align:center">
+      لديك جلسة نشطة باسم <b data-name></b> —
+      <a class="btn btn-sm" data-go href="#">المتابعة إلى لوحتك ←</a>
+    </div>
+
+    <div class="grid stagger" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <a href="login-student.html" class="glass card-lg glass-hover center" style="flex-direction:column;gap:12px;text-align:center;text-decoration:none;color:inherit">
+        <div style="font-size:2.6rem">🧑‍🎓</div>
+        <h3>الطالب</h3>
+        <p class="text-muted">تابع نقاطك ورتبتك والمتجر</p>
+      </a>
+      <a href="login-teacher.html" class="glass card-lg glass-hover center" style="flex-direction:column;gap:12px;text-align:center;text-decoration:none;color:inherit">
+        <div style="font-size:2.6rem">🧑‍🏫</div>
+        <h3>المعلم</h3>
+        <p class="text-muted">قيّم حلقتك بنقرة واحدة</p>
+      </a>
+      <a href="login-admin.html" class="glass card-lg glass-hover center" style="flex-direction:column;gap:12px;text-align:center;text-decoration:none;color:inherit">
+        <div style="font-size:2.6rem">🛡️</div>
+        <h3>المشرف</h3>
+        <p class="text-muted">إدارة شاملة وتقارير</p>
+      </a>
+      <a href="tv-dashboard.html" class="glass card-lg glass-hover center" style="flex-direction:column;gap:12px;text-align:center;text-decoration:none;color:inherit">
+        <div style="font-size:2.6rem">📺</div>
+        <h3>شاشة العرض</h3>
+        <p class="text-muted">لوحة الشرف للمسجد</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container text-center text-muted" style="padding:var(--space-6) 0">
+    برنامج التحفيز — نظام إدارة حلقات التحفيظ
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/index.js"></script>
+</body>
+</html>

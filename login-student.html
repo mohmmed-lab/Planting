@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول — الطالب</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body data-role="student">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" style="text-decoration:none"><span class="logo">ت</span> برنامج التحفيز</a>
+      <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+    </div>
+  </header>
+
+  <main class="container center" style="min-height:calc(100vh - 140px)">
+    <div class="glass card-lg anim-in" style="width:min(430px,100%)">
+      <div class="text-center" style="margin-bottom:var(--space-5)">
+        <div style="font-size:2.6rem">🧑‍🎓</div>
+        <h2>دخول الطالب</h2>
+      </div>
+      <form id="loginForm" class="stack">
+        <div class="field">
+          <label class="label" for="email">البريد الإلكتروني</label>
+          <input class="input" id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label class="label" for="password">كلمة المرور</label>
+          <input class="input" id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <button id="loginSubmit" class="btn btn-block" type="submit">تسجيل الدخول</button>
+      </form>
+
+      <div class="divider"></div>
+      <button id="scanBtn" class="btn btn-ghost btn-block" type="button">📷 دخول بالباركود</button>
+      <div id="scannerWrap" class="hidden" style="margin-top:var(--space-4)">
+        <div id="scanner" style="width:100%;border-radius:var(--radius);overflow:hidden"></div>
+        <p class="text-center text-muted" style="font-size:.8rem;margin-top:8px">وجّه كاميرا الجهاز نحو باركود بطاقتك</p>
+      </div>
+      <p class="text-center text-muted" style="margin-top:var(--space-5);font-size:.85rem">
+        <a href="index.html">← العودة للبوابة الرئيسية</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

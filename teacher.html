@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المعلم — برنامج التحفيز</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="logo">ت</span> لوحة المعلم</div>
+      <div class="row">
+        <span class="pill" id="teacherName">—</span>
+        <div id="dateHeader" class="row"></div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="spread" style="margin-bottom:var(--space-4);flex-wrap:wrap">
+      <h1>التقييم اليومي</h1>
+      <div class="row">
+        <div class="field" style="margin:0">
+          <input class="input mono" id="gradeDate" type="date">
+        </div>
+        <button id="submitBtn" class="btn btn-gold btn-lg">✔️ اعتماد التقييم</button>
+      </div>
+    </div>
+
+    <p class="text-muted" style="margin-bottom:var(--space-3)">
+      كل الطلاب مُقيَّمون بالعلامة الكاملة افتراضياً — اضغط على أي خانة لتسجيل استثناء (غياب/إهمال)، وزر ＋ لإضافة جائزة.
+    </p>
+
+    <div id="circlePicker" class="circle-picker"></div>
+    <div id="gradeRoot"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script type="module" src="js/pages/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* ============================================================
+   components.css — الأزرار، النماذج، الجداول، الشارات، التنبيهات
+   ============================================================ */
+
+/* ---------- الأزرار ---------- */
+.btn {
+  --btn-bg: var(--grad-teal);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font-family: var(--font); font-weight: 700; font-size: var(--fs-md);
+  color: var(--emerald-900); background: var(--btn-bg);
+  border: none; border-radius: var(--radius-sm); padding: 0.7em 1.3em;
+  cursor: pointer; transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  box-shadow: 0 6px 18px rgba(45,212,191,0.22);
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; filter: none; }
+
+.btn-gold { --btn-bg: var(--grad-gold); color: var(--emerald-900); box-shadow: 0 6px 18px rgba(246,196,83,0.28); }
+.btn-ghost { background: transparent; color: var(--text-strong); border: 1px solid var(--glass-border); box-shadow: none; }
+.btn-ghost:hover { background: var(--glass-bg); }
+.btn-danger { --btn-bg: linear-gradient(135deg,#fb7185,#be123c); color: #fff; }
+.btn-sm { padding: 0.45em 0.9em; font-size: var(--fs-sm); }
+.btn-lg { padding: 0.9em 1.7em; font-size: var(--fs-lg); }
+.btn-block { width: 100%; }
+.btn-icon { padding: 0.55em; width: 2.6em; height: 2.6em; }
+
+/* ---------- النماذج ---------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.label { font-weight: 700; color: var(--text-strong); font-size: var(--fs-sm); }
+.input, .select, .textarea {
+  width: 100%; font-family: var(--font); font-size: var(--fs-md); color: var(--text-strong);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm); padding: 0.7em 0.9em; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-faint); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; border-color: var(--teal-400);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.18);
+}
+.textarea { resize: vertical; min-height: 90px; }
+.select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235eead4' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: left 0.9em center; padding-left: 2.4em; }
+
+/* ---------- الجداول ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.table th, .table td { padding: 0.8em 0.9em; text-align: right; }
+.table thead th { color: var(--text-muted); font-weight: 700; border-bottom: 1px solid var(--glass-border);
+  position: sticky; top: 0; background: var(--glass-bg-strong); backdrop-filter: blur(8px); }
+.table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.05); transition: background var(--dur) var(--ease); }
+.table tbody tr:hover { background: var(--glass-bg); }
+.table tbody td { color: var(--text); }
+
+/* ---------- الشارات والوسوم ---------- */
+.badge { display: inline-flex; align-items: center; gap: 0.35em; font-size: var(--fs-xs); font-weight: 700;
+  padding: 0.3em 0.75em; border-radius: 999px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text); }
+.badge-gold { background: rgba(246,196,83,0.14); border-color: rgba(246,196,83,0.4); color: var(--gold-300); }
+.badge-success { background: rgba(45,212,127,0.14); border-color: rgba(45,212,127,0.4); color: var(--success); }
+.badge-danger { background: rgba(251,113,133,0.14); border-color: rgba(251,113,133,0.4); color: var(--danger); }
+.badge-info { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.4); color: var(--info); }
+
+.pill { display:inline-flex; align-items:center; gap:.4em; padding:.35em .8em; border-radius:999px;
+  background: var(--glass-bg); border:1px solid var(--glass-border); font-weight:700; font-size:var(--fs-sm); }
+
+/* ---------- الإحصائيات ---------- */
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat .num { font-size: var(--fs-2xl); font-weight: 900; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.stat .cap { color: var(--text-muted); font-size: var(--fs-sm); }
+.stat.gold .num { color: var(--gold-400); }
+
+/* ---------- شريط التقدم ---------- */
+.progress { height: 12px; border-radius: 999px; background: var(--glass-bg); overflow: hidden; border: 1px solid var(--glass-border); }
+.progress > span { display: block; height: 100%; background: var(--grad-gold); border-radius: inherit;
+  transition: width 0.8s var(--ease); }
+
+/* ---------- التبويبات ---------- */
+.tabs { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-5); }
+.tab { padding: 0.6em 1.1em; border-radius: var(--radius-sm); background: transparent; border: 1px solid transparent;
+  color: var(--text-muted); font-family: var(--font); font-weight: 700; cursor: pointer; transition: all var(--dur) var(--ease); }
+.tab:hover { color: var(--text-strong); background: var(--glass-bg); }
+.tab.active { color: var(--emerald-900); background: var(--grad-teal); }
+
+/* ---------- حالة فارغة / خطأ ---------- */
+.empty, .error-box { text-align: center; padding: var(--space-7) var(--space-4); color: var(--text-muted); }
+.error-box { color: var(--danger); }
+.empty .icon, .error-box .icon { font-size: 2.4rem; margin-bottom: var(--space-3); opacity: 0.8; }
+
+/* ---------- الفاصل ---------- */
+.divider { height: 1px; background: var(--glass-border); border: none; margin: var(--space-5) 0; }
+
+/* ---------- الصورة الرمزية ---------- */
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-emerald);
+  display: grid; place-items: center; font-weight: 900; color: var(--teal-300); flex-shrink: 0; }
+.avatar.lg { width: 72px; height: 72px; font-size: var(--fs-lg); }

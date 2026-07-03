@@ -1,0 +1,106 @@
+/* ============================================================
+   variables.css — نظام التصميم (Design Tokens)
+   لوحة مستوحاة من زخرفة المصاحف: زمرّدي عميق + ذهبي + فيروزي
+   ============================================================ */
+
+:root {
+  /* الألوان الأساسية */
+  --emerald-900: #06231c;
+  --emerald-800: #0a3327;
+  --emerald-700: #0f4535;
+  --emerald-600: #14624a;
+  --emerald-500: #1b8265;
+  --teal-400:    #2dd4bf;
+  --teal-300:    #5eead4;
+
+  /* الذهبي (النقاط، العملات، الرتب) */
+  --gold-600: #b8860b;
+  --gold-500: #d4a017;
+  --gold-400: #f6c453;
+  --gold-300: #ffe08a;
+
+  /* ألوان الحالة */
+  --success: #2dd47f;
+  --warning: #f6c453;
+  --danger:  #fb7185;
+  --info:    #38bdf8;
+
+  /* الخلفية والنص (الوضع الداكن الافتراضي) */
+  --bg-0: #041712;
+  --bg-1: #06231c;
+  --bg-2: #0a3327;
+  --text-strong: #f3faf7;
+  --text:        #d3e6df;
+  --text-muted:  #8fb2a7;
+  --text-faint:  #5f8177;
+
+  /* أسطح الزجاج */
+  --glass-bg:      rgba(20, 98, 74, 0.18);
+  --glass-bg-strong: rgba(20, 98, 74, 0.30);
+  --glass-border:  rgba(94, 234, 212, 0.22);
+  --glass-hi:      rgba(255, 255, 255, 0.06);
+  --glass-shadow:  0 8px 32px rgba(0, 0, 0, 0.38);
+  --glass-blur:    18px;
+
+  /* الأبعاد */
+  --radius-sm: 10px;
+  --radius:    16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* المسافات */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* الخط */
+  --font: 'Tajawal', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --fs-xs:  0.78rem;
+  --fs-sm:  0.9rem;
+  --fs-md:  1rem;
+  --fs-lg:  1.25rem;
+  --fs-xl:  1.6rem;
+  --fs-2xl: 2.2rem;
+  --fs-3xl: 3rem;
+
+  /* التدرجات المميزة */
+  --grad-emerald: linear-gradient(135deg, #14624a 0%, #0a3327 100%);
+  --grad-gold:    linear-gradient(135deg, #f6c453 0%, #b8860b 100%);
+  --grad-teal:    linear-gradient(135deg, #2dd4bf 0%, #14624a 100%);
+  --grad-hero:    radial-gradient(1200px 600px at 80% -10%, rgba(45,212,191,0.15), transparent 60%),
+                  radial-gradient(900px 500px at 10% 110%, rgba(246,196,83,0.10), transparent 55%),
+                  linear-gradient(160deg, #06231c 0%, #041712 100%);
+
+  /* الانتقالات */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur:  0.32s;
+  --z-toast: 9000;
+  --z-modal: 8000;
+  --z-header: 500;
+}
+
+/* الوضع الفاتح */
+[data-theme="light"] {
+  --bg-0: #eef5f1;
+  --bg-1: #f6faf8;
+  --bg-2: #ffffff;
+  --text-strong: #06231c;
+  --text:        #14342a;
+  --text-muted:  #4c6b60;
+  --text-faint:  #7a988c;
+
+  --glass-bg:        rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border:    rgba(20, 98, 74, 0.18);
+  --glass-hi:        rgba(255, 255, 255, 0.6);
+  --glass-shadow:    0 8px 30px rgba(6, 35, 28, 0.12);
+
+  --grad-hero: radial-gradient(1200px 600px at 80% -10%, rgba(45,212,191,0.18), transparent 60%),
+               radial-gradient(900px 500px at 10% 110%, rgba(246,196,83,0.16), transparent 55%),
+               linear-gradient(160deg, #eef5f1 0%, #dcece5 100%);
+}

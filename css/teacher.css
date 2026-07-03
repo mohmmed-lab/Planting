@@ -1,0 +1,22 @@
+/* ============================================================
+   teacher.css — أنماط لوحة المعلم
+   ============================================================ */
+.grade-table { width: 100%; }
+.grade-row { display: grid; grid-template-columns: 2fr repeat(5, 1fr) 1.4fr; gap: var(--space-2);
+  align-items: center; padding: var(--space-3); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.grade-head { color: var(--text-muted); font-weight: 700; font-size: var(--fs-xs); position: sticky; top: 64px;
+  background: var(--glass-bg-strong); backdrop-filter: blur(8px); z-index: 2; }
+.grade-student { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--text-strong); }
+
+.toggle-mark { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--glass-border);
+  background: var(--glass-bg); cursor: pointer; display: grid; place-items: center; margin-inline: auto;
+  transition: all var(--dur) var(--ease); color: var(--text-faint); font-weight: 900; }
+.toggle-mark.on { background: var(--grad-teal); color: var(--emerald-900); border-color: transparent; }
+.toggle-mark.off { background: rgba(251,113,133,0.18); border-color: rgba(251,113,133,0.5); color: var(--danger); }
+
+.circle-picker { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4); }
+
+@media (max-width: 760px) {
+  .grade-row { grid-template-columns: 1.6fr repeat(5, 1fr); }
+  .grade-row .grade-extra { grid-column: 1 / -1; }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختيار الطالب — برنامج التحفيز</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" style="text-decoration:none"><span class="logo">ت</span> برنامج التحفيز</a>
+      <div class="row">
+        <div id="dateHeader" class="row"></div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="spread" style="margin-bottom:var(--space-5)">
+      <h1>اختر الطالب</h1>
+    </div>
+    <div class="search-box glass card" style="padding:0;margin-bottom:var(--space-5)">
+      <input class="input" id="searchInput" placeholder="ابحث بالاسم أو الحلقة…" style="border:none;background:transparent">
+    </div>
+    <div id="selectGrid" class="grid stagger" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/student-select.js"></script>
+</body>
+</html>

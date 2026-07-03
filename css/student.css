@@ -1,0 +1,43 @@
+/* ============================================================
+   student.css — أنماط لوحة الطالب
+   ============================================================ */
+.student-hero { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5);
+  align-items: center; padding: var(--space-6); }
+.rank-badge { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+  background: var(--grad-gold); color: var(--emerald-900); font-weight: 900; box-shadow: 0 0 30px rgba(246,196,83,0.35); }
+.streak-flame { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-xl);
+  font-weight: 900; color: var(--gold-400); }
+
+.student-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); }
+
+.task-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--glass-bg);
+  border: 1px solid var(--glass-border); }
+.task-item.done { border-color: rgba(45,212,127,0.4); }
+.task-item .t-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--glass-bg); }
+
+.badge-tile { text-align: center; padding: var(--space-4); border-radius: var(--radius); background: var(--glass-bg);
+  border: 1px solid var(--glass-border); transition: transform var(--dur) var(--ease); }
+.badge-tile:hover { transform: translateY(-4px); }
+.badge-tile.locked { opacity: 0.4; filter: grayscale(0.7); }
+.badge-tile .b-ico { font-size: 2rem; margin-bottom: var(--space-2); }
+
+.store-item { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.store-item .cost { color: var(--gold-400); font-weight: 900; }
+
+.leader-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3);
+  border-radius: var(--radius-sm); }
+.leader-row .rank-num { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  font-weight: 900; background: var(--glass-bg); }
+.leader-row.me { background: var(--glass-bg-strong); border: 1px solid var(--teal-400); }
+.leader-row .rank-num.top1 { background: var(--grad-gold); color: var(--emerald-900); }
+
+.msg-thread { display: flex; flex-direction: column; gap: var(--space-2); max-height: 340px; overflow-y: auto; padding: var(--space-2); }
+.msg { max-width: 78%; padding: 0.6em 0.9em; border-radius: 14px; font-size: var(--fs-sm); }
+.msg.in { align-self: flex-start; background: var(--glass-bg); border: 1px solid var(--glass-border); border-bottom-right-radius: 4px; }
+.msg.out { align-self: flex-end; background: var(--grad-teal); color: var(--emerald-900); border-bottom-left-radius: 4px; }
+.msg .time { display: block; font-size: 0.65rem; opacity: 0.7; margin-top: 2px; }
+
+@media (max-width: 640px) {
+  .student-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}

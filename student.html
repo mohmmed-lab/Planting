@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الطالب — برنامج التحفيز</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="student-select.html" style="text-decoration:none"><span class="logo">ت</span> برنامج التحفيز</a>
+      <div class="row">
+        <div id="dateHeader" class="row"></div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page" id="studentRoot">
+    <!-- البطاقة الرئيسية -->
+    <section class="glass card-lg student-hero anim-up">
+      <div id="heroAvatar" class="rank-badge"></div>
+      <div class="stack" style="flex:1">
+        <div>
+          <h1 id="heroName">—</h1>
+          <span class="badge badge-gold" id="heroRank">—</span>
+        </div>
+        <div class="progress" style="max-width:520px"><span id="progressBar" style="width:0%"></span></div>
+        <div class="text-muted" id="progressLabel">—</div>
+      </div>
+      <div class="stack text-center">
+        <div class="stat gold"><div class="num mono" id="heroPoints">0</div><div class="cap">نقطة خبرة</div></div>
+        <div class="stat gold"><div class="num mono" id="heroCoins">0</div><div class="cap">عملة 🪙</div></div>
+        <div class="streak-flame">🔥 <span class="mono" id="heroStreak">0</span></div>
+      </div>
+    </section>
+
+    <div class="student-grid" style="margin-top:var(--space-5)">
+      <!-- مهام اليوم -->
+      <section class="glass card">
+        <h3 style="margin-bottom:var(--space-4)">مهام اليوم</h3>
+        <div id="tasksList" class="stack"></div>
+      </section>
+
+      <!-- لوحة المتصدرين -->
+      <section class="glass card">
+        <h3 style="margin-bottom:var(--space-4)">لوحة المتصدرين</h3>
+        <div id="leaderList" class="stack"></div>
+      </section>
+    </div>
+
+    <!-- الشارات -->
+    <section class="glass card" style="margin-top:var(--space-5)">
+      <h3 style="margin-bottom:var(--space-4)">الأوسمة والشارات</h3>
+      <div id="badgesGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
+    </section>
+
+    <!-- المتجر -->
+    <section class="glass card" style="margin-top:var(--space-5)">
+      <h3 style="margin-bottom:var(--space-4)">المتجر الداخلي</h3>
+      <div id="storeGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+    </section>
+
+    <!-- الرسائل -->
+    <section class="glass card" style="margin-top:var(--space-5)">
+      <h3 style="margin-bottom:var(--space-4)">مراسلة المعلم</h3>
+      <div id="msgThread" class="msg-thread"></div>
+      <form id="msgForm" class="row" style="margin-top:var(--space-3);gap:8px">
+        <input class="input" id="msgInput" placeholder="اكتب رسالتك…" style="flex:1">
+        <button class="btn" type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/student.js"></script>
+</body>
+</html>

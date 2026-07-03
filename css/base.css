@@ -1,0 +1,88 @@
+/* ============================================================
+   base.css — التهيئة العامة، RTL، خط Tajawal، الخلفية
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  direction: rtl;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--grad-hero) fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* زخرفة هندسية خفيفة خلف كل شيء */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(94,234,212,0.08) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+h1, h2, h3, h4 { color: var(--text-strong); font-weight: 800; line-height: 1.25; }
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+
+a { color: var(--teal-300); text-decoration: none; transition: color var(--dur) var(--ease); }
+a:hover { color: var(--teal-400); }
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--teal-400); color: var(--emerald-900); }
+
+/* شريط تمرير مخصص */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal-400); }
+
+/* حاويات التخطيط */
+.container { width: min(1200px, 100% - 2rem); margin-inline: auto; }
+.page { padding: var(--space-6) 0 var(--space-8); }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.center { display: flex; align-items: center; justify-content: center; }
+.grid { display: grid; gap: var(--space-4); }
+.hidden { display: none !important; }
+.text-gold { color: var(--gold-400); }
+.text-muted { color: var(--text-muted); }
+.text-center { text-align: center; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* حالة تحميل الصفحة */
+.page-loader {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  display: grid; place-items: center;
+  background: var(--bg-0);
+}
+
+/* إمكانية الوصول: التركيز واضح */
+:focus-visible {
+  outline: 3px solid var(--teal-400);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المشرف — برنامج التحفيز</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="logo">ت</span> لوحة المشرف</div>
+      <div class="row">
+        <span class="pill" id="adminName">—</span>
+        <div id="dateHeader" class="row"></div>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" aria-label="تبديل المظهر">☀️</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview">📊 نظرة عامة</button>
+      <button class="tab" data-tab="students">👥 الطلاب</button>
+      <button class="tab" data-tab="circles">🕌 الحلقات والمعلمون</button>
+      <button class="tab" data-tab="tasks">📝 المهام والرتب</button>
+      <button class="tab" data-tab="store">🛍️ المتجر</button>
+      <button class="tab" data-tab="barcodes">🏷️ الباركود والبطاقات</button>
+      <button class="tab" data-tab="reports">📈 التقارير</button>
+      <button class="tab" data-tab="settings">⚙️ الإعدادات</button>
+    </nav>
+
+    <div class="tab-panel" data-panel="overview" id="panel-overview"></div>
+    <div class="tab-panel" data-panel="students" id="panel-students" hidden></div>
+    <div class="tab-panel" data-panel="circles" id="panel-circles" hidden></div>
+    <div class="tab-panel" data-panel="tasks" id="panel-tasks" hidden></div>
+    <div class="tab-panel" data-panel="store" id="panel-store" hidden></div>
+    <div class="tab-panel" data-panel="barcodes" id="panel-barcodes" hidden></div>
+    <div class="tab-panel" data-panel="reports" id="panel-reports" hidden></div>
+    <div class="tab-panel" data-panel="settings" id="panel-settings" hidden></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>

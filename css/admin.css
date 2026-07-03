@@ -1,0 +1,29 @@
+/* ============================================================
+   admin.css — أنماط لوحة المشرف
+   ============================================================ */
+.admin-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-5); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+.kpi { padding: var(--space-5); }
+.kpi .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--glass-bg); margin-bottom: var(--space-3); font-size: 1.4rem; }
+
+.admin-toolbar { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;
+  justify-content: space-between; margin-bottom: var(--space-4); }
+.search-box { position: relative; flex: 1; min-width: 220px; }
+.search-box .input { padding-right: 2.6em; }
+.search-box .ico { position: absolute; right: 0.8em; top: 50%; transform: translateY(-50%); color: var(--text-faint); }
+
+.chart-bars { display: flex; align-items: flex-end; gap: var(--space-3); height: 200px; padding-top: var(--space-4); }
+.chart-bars .bar { flex: 1; background: var(--grad-teal); border-radius: 8px 8px 0 0; min-height: 6px;
+  position: relative; transition: height 0.8s var(--ease); }
+.chart-bars .bar span { position: absolute; bottom: -1.8em; right: 0; left: 0; text-align: center;
+  font-size: var(--fs-xs); color: var(--text-muted); }
+.chart-bars .bar b { position: absolute; top: -1.6em; right: 0; left: 0; text-align: center;
+  font-size: var(--fs-xs); color: var(--text-strong); }
+
+.tab-panel { animation: fadeIn var(--dur) var(--ease); }
+.tab-panel[hidden] { display: none; }
+
+@media (min-width: 900px) {
+  .admin-layout.split { grid-template-columns: 2fr 1fr; }
+}
